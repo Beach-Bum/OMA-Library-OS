@@ -1,0 +1,13 @@
+{
+  "name": "oma-web",
+  "private": true,
+  "description": "The ΦΜΛ shell in a page: builds site/play/oma.js",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild terminal.ts --bundle --format=esm --target=es2022 --minify --legal-comments=none --outfile=../site/play/oma.js"
+  },
+  "devDependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "esbuild": "^0.25.0"
+  }
+}

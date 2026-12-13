@@ -42,6 +42,22 @@ A document rests on the desk. You can read it, explore the rooms, write your
 own documents, and rebuild the library from the inside. No two libraries
 will ever be the same.</p>
 
+<div class="oma" id="oma" data-wasm="/play/oma.wasm">
+<div class="oma__bar">
+<span class="oma__name">ΦΜΛ</span>
+<span class="oma__state">closed</span>
+</div>
+<div class="oma__door">
+<pre class="oma__sign" aria-hidden="true">╔═══════════════════════════════╗
+║    THE OPEN MANUAL ARCHIVE    ║
+╚═══════════════════════════════╝</pre>
+<p>The library runs here, in the page. It is the same program as the download, with shelves that last until you leave.</p>
+<button type="button" class="oma__open" disabled>Open the library</button>
+<noscript><p>The page needs JavaScript to run the library. The download below does not.</p></noscript>
+</div>
+</div>
+<script type="module" src="/play/oma.js"></script>
+
 <pre><code>$ git clone https://github.com/Beach-Bum/OMA-Library-OS.git
 $ cd OMA-Library-OS && make build
 $ oma</code></pre>

@@ -199,6 +199,128 @@ hr {
   color: var(--muted);
 }
 
+/* The library, playable on the landing page (web/terminal.ts). A reading-room
+   desk, not a black console: the page's own ink and rules, monospace for the shell. */
+.oma {
+  --oma-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  border: 1px solid var(--border);
+  margin: 2rem 0 2.5rem;
+  font-family: -apple-system, system-ui, sans-serif;
+}
+
+.oma__bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.oma__name { font-family: Georgia, serif; font-size: 15px; color: var(--text); letter-spacing: 0.08em; }
+.oma__state { flex: 1; }
+
+.oma button {
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.oma button:hover:not(:disabled) { border-color: var(--muted); background: var(--code-bg); }
+.oma button:focus-visible, .oma__field:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+.oma button:disabled { opacity: 0.4; cursor: default; }
+.oma__again, .oma__try button { padding: 0.1rem 0.65rem; font-size: 13px; }
+
+.oma__door {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.oma .oma__sign {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--oma-mono);
+  font-size: 13px;
+  line-height: 1.35;
+  overflow: visible;
+}
+
+.oma__door p { margin: 0; max-width: 46ch; font-size: 14px; color: var(--muted); }
+.oma .oma__open { padding: 0.45rem 1.4rem; font-size: 15px; }
+
+.oma__screen {
+  height: 460px;
+  overflow: auto;
+  padding: 1rem;
+  font-family: var(--oma-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  cursor: text;
+  overscroll-behavior: contain;
+}
+
+.oma .oma__text {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  white-space: pre;
+  overflow: visible;
+}
+
+.oma .oma__note { margin: 0; color: var(--muted); }
+.oma__line { display: flex; margin: 0; }
+.oma__prompt { white-space: pre; }
+
+.oma__field {
+  flex: 1;
+  min-width: 12ch;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  caret-color: var(--text);
+}
+
+.oma__field:focus { outline: none; }
+
+.oma__try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.oma [hidden] { display: none; }
+
+/* The shell writes lines of about a hundred characters. On a wide screen the
+   desk reaches past the text column so they fit without scrolling sideways. */
+@media (min-width: 960px) {
+  .oma { margin-left: -140px; margin-right: -140px; }
+}
+
+@media (max-width: 720px) {
+  .oma__screen { height: 380px; padding: 0.8rem; font-size: 12px; }
+  /* A phone zooms the page when a field's text is under 16px. */
+  .oma__field { font-size: 16px; }
+}
+
 /* Footer in docs */
 .doc-footer {
   margin-top: 4rem;
