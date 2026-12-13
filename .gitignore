@@ -12,3 +12,4 @@ Cargo.lock
 # _content-backup/ is the MDX source build.py compiles into site/.
 # It is intentionally tracked so the site is reproducible from the repo.
 .gstack/
+web/node_modules/

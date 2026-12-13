@@ -219,7 +219,8 @@ Multiple terminals can connect to the same library. Each session registers on bo
 | File | What it is |
 |------|-----------|
 | `src/` | The shell — Rust, 3,452 lines across 10 modules |
-| `site/` | Static documentation site (HTML + CSS, zero JS) |
+| `site/` | Static documentation site (HTML + CSS); the landing page also runs the shell, from `site/play/` |
+| `web/` | Source of `site/play/oma.js`: the shell in a page ([how to rebuild](web/BUILD.md)) |
 | `BRIEF.md` | The full project brief — architecture, filesystem, design |
 | `FOUNDING-COLLECTION.md` | The founding documents, designed for three readers |
 | `SPEC.md` | The ΦΜΛ esolang specification (the deep Λ layer) |
